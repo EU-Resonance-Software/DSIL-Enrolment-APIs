@@ -1,0 +1,119 @@
+{
+	"info": {
+		"_postman_id": "662552de-21a3-47cb-b080-2b2fabdcf95c",
+		"name": "Register",
+		"description": "### **Resonance DSIL Enrol API – Quick Outline**\n\n1. **Get Access Token**\n    \n    - Make a POST request to the Keycloak token endpoint (no changes needed).\n        \n    - Use the provided credentials to obtain an access_token.\n        \n    \n2. **Use the Access Token**\n    \n    - Take the access_token from Step 1.\n        \n    - Include it in the Authorization header as Bearer for the next request.\n        \n    \n3. **Create Namespace and Realm**\n    \n    - Make a POST request to the /api/client endpoint.\n        \n    - Update the JSON body with your chosen **namespace name** and Keycloak admin credentials.\n        \n    - **Important:** Ensure the namespace name is unique (no duplicates allowed).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29825884",
+		"_collection_link": "https://h55555-7538.postman.co/workspace/c864ed62-e411-41cb-aeb5-aa4d72a86634/collection/29825884-662552de-21a3-47cb-b080-2b2fabdcf95c?action=share&source=collection_link&creator=29825884"
+	},
+	"item": [
+		{
+			"name": "Step #1: Get Token",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "client_id",
+							"value": "server-api",
+							"type": "text"
+						},
+						{
+							"key": "client_secret",
+							"value": "eb3yrKqw6xgzThGuH4aU7P0b4kwFvFSQ",
+							"type": "text"
+						},
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						},
+						{
+							"key": "username",
+							"value": "admin",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "use-a-very-strong-password!",
+							"type": "text"
+						},
+						{
+							"key": "scope",
+							"value": "openid profile email roles",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://resonance.collab-cloud.eu/auth/realms/master/protocol/openid-connect/token",
+					"protocol": "https",
+					"host": [
+						"resonance",
+						"collab-cloud",
+						"eu"
+					],
+					"path": [
+						"auth",
+						"realms",
+						"master",
+						"protocol",
+						"openid-connect",
+						"token"
+					]
+				},
+				"description": "Generated from cURL: curl -X POST \"https://resonance.collab-cloud.eu/auth/realms/master/protocol/openid-connect/token\" -H \"Content-Type: application/x-www-form-urlencoded\" -d \"client_id=server-api\" -d \"client_secret=eb3yrKqw6xgzThGuH4aU7P0b4kwFvFSQ\" -d \"grant_type=password\" -d \"username=admin\" -d \"password=use-a-very-strong-password!\" -d \"scope=openid profile email roles\""
+			},
+			"response": []
+		},
+		{
+			"name": "Step #2: Create Namespace and Realm + Subdomain DNS Definition",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJLblBzY0FnQmgwQm1iUUtyNnhpejRUTW5rTmFVaTNiRFRXMER3UWlESzlzIn0.eyJleHAiOjE3NTUwMzI0NjUsImlhdCI6MTc1NDk5NjQ2NSwianRpIjoiZWFmODhhYjEtMzY1Ni00Y2EyLWI2OWItM2ZjNDg5NmE2YWI4IiwiaXNzIjoiaHR0cHM6Ly9yZXNvbmFuY2UuY29sbGFiLWNsb3VkLmV1L2F1dGgvcmVhbG1zL21hc3RlciIsImF1ZCI6WyJhcGl0ZXN0LXJlYWxtIiwiYXBpdGVzdDItcmVhbG0iLCJtYXN0ZXItcmVhbG0iLCJhY2NvdW50IiwiYXBpdGVzdDMtcmVhbG0iXSwic3ViIjoiNDNhMDdiZWMtMTcwMi00Njk4LWFiMTMtYWYwOTdmMjNlNTRmIiwidHlwIjoiQmVhcmVyIiwiYXpwIjoic2VydmVyLWFwaSIsInNlc3Npb25fc3RhdGUiOiI3Y2IyZmVjNy02Y2EyLTRjMzgtOWI5ZC0zY2UxYTQ1ZjE5OTkiLCJhY3IiOiIxIiwiYWxsb3dlZC1vcmlnaW5zIjpbIioiXSwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbImNyZWF0ZS1yZWFsbSIsImRlZmF1bHQtcm9sZXMtbWFzdGVyIiwib2ZmbGluZV9hY2Nlc3MiLCJhZG1pbiIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsiYXBpdGVzdC1yZWFsbSI6eyJyb2xlcyI6WyJ2aWV3LXJlYWxtIiwidmlldy1pZGVudGl0eS1wcm92aWRlcnMiLCJtYW5hZ2UtaWRlbnRpdHktcHJvdmlkZXJzIiwiaW1wZXJzb25hdGlvbiIsImNyZWF0ZS1jbGllbnQiLCJtYW5hZ2UtdXNlcnMiLCJxdWVyeS1yZWFsbXMiLCJ2aWV3LWF1dGhvcml6YXRpb24iLCJxdWVyeS1jbGllbnRzIiwicXVlcnktdXNlcnMiLCJtYW5hZ2UtZXZlbnRzIiwibWFuYWdlLXJlYWxtIiwidmlldy1ldmVudHMiLCJ2aWV3LXVzZXJzIiwidmlldy1jbGllbnRzIiwibWFuYWdlLWF1dGhvcml6YXRpb24iLCJtYW5hZ2UtY2xpZW50cyIsInF1ZXJ5LWdyb3VwcyJdfSwic2VydmVyLWFwaSI6eyJyb2xlcyI6WyJjbGllbnQtYWRtaW4iXX0sImFwaXRlc3QyLXJlYWxtIjp7InJvbGVzIjpbInZpZXctaWRlbnRpdHktcHJvdmlkZXJzIiwidmlldy1yZWFsbSIsIm1hbmFnZS1pZGVudGl0eS1wcm92aWRlcnMiLCJpbXBlcnNvbmF0aW9uIiwiY3JlYXRlLWNsaWVudCIsIm1hbmFnZS11c2VycyIsInF1ZXJ5LXJlYWxtcyIsInZpZXctYXV0aG9yaXphdGlvbiIsInF1ZXJ5LWNsaWVudHMiLCJxdWVyeS11c2VycyIsIm1hbmFnZS1ldmVudHMiLCJtYW5hZ2UtcmVhbG0iLCJ2aWV3LWV2ZW50cyIsInZpZXctdXNlcnMiLCJ2aWV3LWNsaWVudHMiLCJtYW5hZ2UtYXV0aG9yaXphdGlvbiIsIm1hbmFnZS1jbGllbnRzIiwicXVlcnktZ3JvdXBzIl19LCJtYXN0ZXItcmVhbG0iOnsicm9sZXMiOlsidmlldy1pZGVudGl0eS1wcm92aWRlcnMiLCJ2aWV3LXJlYWxtIiwibWFuYWdlLWlkZW50aXR5LXByb3ZpZGVycyIsImltcGVyc29uYXRpb24iLCJjcmVhdGUtY2xpZW50IiwibWFuYWdlLXVzZXJzIiwicXVlcnktcmVhbG1zIiwidmlldy1hdXRob3JpemF0aW9uIiwicXVlcnktY2xpZW50cyIsInF1ZXJ5LXVzZXJzIiwibWFuYWdlLWV2ZW50cyIsIm1hbmFnZS1yZWFsbSIsInZpZXctZXZlbnRzIiwidmlldy11c2VycyIsInZpZXctY2xpZW50cyIsIm1hbmFnZS1hdXRob3JpemF0aW9uIiwibWFuYWdlLWNsaWVudHMiLCJxdWVyeS1ncm91cHMiXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfSwiYXBpdGVzdDMtcmVhbG0iOnsicm9sZXMiOlsidmlldy1yZWFsbSIsInZpZXctaWRlbnRpdHktcHJvdmlkZXJzIiwibWFuYWdlLWlkZW50aXR5LXByb3ZpZGVycyIsImltcGVyc29uYXRpb24iLCJjcmVhdGUtY2xpZW50IiwibWFuYWdlLXVzZXJzIiwicXVlcnktcmVhbG1zIiwidmlldy1hdXRob3JpemF0aW9uIiwicXVlcnktY2xpZW50cyIsInF1ZXJ5LXVzZXJzIiwibWFuYWdlLWV2ZW50cyIsIm1hbmFnZS1yZWFsbSIsInZpZXctZXZlbnRzIiwidmlldy11c2VycyIsInZpZXctY2xpZW50cyIsIm1hbmFnZS1hdXRob3JpemF0aW9uIiwibWFuYWdlLWNsaWVudHMiLCJxdWVyeS1ncm91cHMiXX19LCJzY29wZSI6Im9wZW5pZCBlbWFpbCByb2xlcyBwcm9maWxlIGdyb3VwcyIsInNpZCI6IjdjYjJmZWM3LTZjYTItNGMzOC05YjlkLTNjZTFhNDVmMTk5OSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJncm91cHMiOlsiY3JlYXRlLXJlYWxtIiwiZGVmYXVsdC1yb2xlcy1tYXN0ZXIiLCJvZmZsaW5lX2FjY2VzcyIsImFkbWluIiwidW1hX2F1dGhvcml6YXRpb24iXSwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJnaXZlbl9uYW1lIjoiIiwiZmFtaWx5X25hbWUiOiIiLCJlbWFpbCI6ImFkbWluQHJlc29uYW5jZS5jb2xsYWItY2xvdWQuZXUifQ.UNqOAA0nkx5lWieVOrRVDUtEvNphtGFP8Bmgihvt12Z-uAjAcg4s8NIqm78zxg5ADJPDFtUVf4Yl6YL1QXgWHdrBK2SdpoMvijgHZpMgs4AN-NytccEt5XcOh6DGKZV9eEw10_dWSWPQuyOWP8OK8n7iQ-h_5UArLhjLfe44ALkP31vawQzIjk8xP18giU6W0zegltUlj-hPB5JCtjonydt5y3GeGfEe147xR0BdYTddMSxpvYFixwyz7O7zC4B97GgGcIYpizp6eo-btPPpP9ail0wIatdkIRg2Zz_salvGg1SRPx9-9qZsV3tjjOxBQ5N1TY41SDYKa3NYU0q_6g"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"testing\", \n    \"keycloak\": { \n        \"admin\": \"admin2\", \n        \"password\": \"password2\"\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://resonance.collab-cloud.eu:9090/api/client",
+					"protocol": "http",
+					"host": [
+						"resonance",
+						"collab-cloud",
+						"eu"
+					],
+					"port": "9090",
+					"path": [
+						"api",
+						"client"
+					]
+				},
+				"description": "Generated from cURL: curl -X POST \"http://resonance.collab-cloud.eu:9090/api/client\" -H \"Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJLblBzY0FnQmgwQm1iUUtyNnhpejRUTW5rTmFVaTNiRFRXMER3UWlESzlzIn0.eyJleHAiOjE3NTUwMTYxMjMsImlhdCI6MTc1NDk4MDEyMywianRpIjoiNjY2NGJhYTctNWQyYy00YTcxLWE1ODItYjcxNmFkODhiZDA0IiwiaXNzIjoiaHR0cHM6Ly9yZXNvbmFuY2UuY29sbGFiLWNsb3VkLmV1L2F1dGgvcmVhbG1zL21hc3RlciIsImF1ZCI6WyJtYXN0ZXItcmVhbG0iLCJhY2NvdW50Il0sInN1YiI6IjQzYTA3YmVjLTE3MDItNDY5OC1hYjEzLWFmMDk3ZjIzZTU0ZiIsInR5cCI6IkJlYXJlciIsImF6cCI6InNlcnZlci1hcGkiLCJzZXNzaW9uX3N0YXRlIjoiOGIxNGQ3MGYtN2VhZS00ZWY0LWJkYjgtODQ3NWEyYWM4NGJmIiwiYWNyIjoiMSIsImFsbG93ZWQtb3JpZ2lucyI6WyIqIl0sInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJjcmVhdGUtcmVhbG0iLCJkZWZhdWx0LXJvbGVzLW1hc3RlciIsIm9mZmxpbmVfYWNjZXNzIiwiYWRtaW4iLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7Im1hc3Rlci1yZWFsbSI6eyJyb2xlcyI6WyJ2aWV3LWlkZW50aXR5LXByb3ZpZGVycyIsInZpZXctcmVhbG0iLCJtYW5hZ2UtaWRlbnRpdHktcHJvdmlkZXJzIiwiaW1wZXJzb25hdGlvbiIsImNyZWF0ZS1jbGllbnQiLCJtYW5hZ2UtdXNlcnMiLCJxdWVyeS1yZWFsbXMiLCJ2aWV3LWF1dGhvcml6YXRpb24iLCJxdWVyeS1jbGllbnRzIiwicXVlcnktdXNlcnMiLCJtYW5hZ2UtZXZlbnRzIiwibWFuYWdlLXJlYWxtIiwidmlldy1ldmVudHMiLCJ2aWV3LXVzZXJzIiwidmlldy1jbGllbnRzIiwibWFuYWdlLWF1dGhvcml6YXRpb24iLCJtYW5hZ2UtY2xpZW50cyIsInF1ZXJ5LWdyb3VwcyJdfSwiYWNjb3VudCI6eyJyb2xlcyI6WyJtYW5hZ2UtYWNjb3VudCIsIm1hbmFnZS1hY2NvdW50LWxpbmtzIiwidmlldy1wcm9maWxlIl19fSwic2NvcGUiOiJvcGVuaWQgZW1haWwgcm9sZXMgcHJvZmlsZSBncm91cHMiLCJzaWQiOiI4YjE0ZDcwZi03ZWFlLTRlZjQtYmRiOC04NDc1YTJhYzg0YmYiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsImdyb3VwcyI6WyJjcmVhdGUtcmVhbG0iLCJkZWZhdWx0LXJvbGVzLW1hc3RlciIsIm9mZmxpbmVfYWNjZXNzIiwiYWRtaW4iLCJ1bWFfYXV0aG9yaXphdGlvbiJdLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJhZG1pbiJ9.byaEEVrIHDKNct6HLa5RDbE6KEaheq4_zKVSMqNoNBrBCZBdlCC6VlTunPOY72hA5mL-I-0p5k_1sv4WF2qF3GAaqsQxNtnLzKkI7smsuaUQkX5WCnO-7XOItq7_kpKJTH9lD5L5nlPcU6NAX2m9_KvbtdusEhM-mF2JLB48vUMD5MkpUwpJmC6XWENSsXuJuvU9CuO0X7swBZWxpuw-EnLZcwBK3qJl1qCrIycrIR_lZHx_rI4umDJFJR0cd4JzmbnwS12lv7Z5mtejHiIehnqAa_JsZvgy4fab5JYKRhaUzbVfCoAKl6GnZQXawPmeD-ytoiVjqcDAoPpziPQiUw\" -H \"Content-Type: application/json\" -d \"{\\\"name\\\": \\\"apitest\\\", \\\"keycloak\\\": { \\\"admin\\\": \\\"admin2\\\", \\\"password\\\": \\\"password2\\\"}}\" -H \"Content-Type: application/json\""
+			},
+			"response": []
+		}
+	]
+}
